@@ -1,5 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Link, Route, Routes, useLocation } from "react-router-dom";
+import { Link, Outlet, Route, Routes, useLocation } from "react-router-dom";
+import AdminLayout from "./admin/AdminLayout.jsx";
+import AdminDashboard from "./admin/AdminDashboard.jsx";
+import AdminUsers from "./admin/pages/AdminUsers.jsx";
+import AdminArticles from "./admin/pages/AdminArticles.jsx";
+import AdminCategories from "./admin/pages/AdminCategories.jsx";
+import AdminTheme from "./admin/pages/AdminTheme.jsx";
+import AdminWidgets from "./admin/pages/AdminWidgets.jsx";
+import AdminSettings from "./admin/pages/AdminSettings.jsx";
+import AdminMenus from "./admin/pages/AdminMenus.jsx";
+import BuilderPage from "./admin/BuilderPage.jsx";
 
 const slides = [
   {
@@ -21,17 +31,17 @@ const slides = [
   },
   {
     id: 2,
-    kicker: "Possibility & Secteur militaire",
+    kicker: "Possibility & Sécurité industrielle",
     title: (
       <>
         Un partenaire fiable
         <br />
-        pour vos <span>équipements</span> et <span>logistique</span> militaires.
+        pour vos <span>équipements de protection</span> et votre <span>logistique</span>.
       </>
     ),
-    text: "Construction et entretien de bases, fournitures spécialisées, services de transport et de soutien aux opérations.",
+    text: "EPI, tenues de travail, fournitures de chantier et services de transport pour vos opérations.",
     primaryHref: "/services",
-    primaryLabel: "Solutions pour l'armée",
+    primaryLabel: "Nos solutions sécurité",
     secondaryHref: "#references",
     secondaryLabel: "Voir nos références",
   },
@@ -64,7 +74,7 @@ const testimonials = [
   {
     id: 2,
     quote:
-      "Dans un contexte sensible, Possibility a accompagné notre institution dans la fourniture d'équipements militaires et logistiques conformes à nos exigences opérationnelles.",
+      "Dans un contexte exigeant, Possibility a accompagné notre institution dans la fourniture d'équipements de protection et logistiques conformes à nos exigences opérationnelles.",
     author: "Officier approvisionnement",
     role: "Institution publique",
   },
@@ -78,28 +88,22 @@ const testimonials = [
 ];
 
 const introSliderImages = [
-  { src: "/images/intro-military.jpg", alt: "Véhicules militaires" },
-  { src: "/images/slide-military-equipment.jpg", alt: "Équipements et tenues militaires" },
-  { src: "/images/military-slide-3.jpg", alt: "Tenue tactique" },
-  { src: "/images/military-slide-4.jpg", alt: "Équipement tactique" },
+  { src: "/images/intro-ppe.jpg", alt: "Équipements de protection individuelle" },
+  { src: "/images/slide-ppe-1.jpg", alt: "Sécurité industrielle et EPI" },
+  { src: "/images/slide-ppe-2.jpg", alt: "Casque et équipements de chantier" },
+  { src: "/images/slide-ppe-3.jpg", alt: "Protection et tenues de travail" },
 ];
 
 const servicesSliderImages = [
   { src: "/images/category-travaux.jpg", alt: "Travaux de construction" },
   { src: "/images/category-fournitures.jpg", alt: "Fournitures et équipements" },
   { src: "/images/category-services.jpg", alt: "Services et logistique" },
-  { src: "/images/category-militaire.jpg", alt: "Équipements militaires" },
+  { src: "/images/category-ppe.jpg", alt: "Équipements de protection individuelle" },
 ];
 
-const militaryServicesImages = [
-  {
-    src: "/images/services-mil-travaux.jpg",
-    alt: "Préparation des bases et infrastructures",
-  },
-  {
-    src: "/images/services-mil-fournitures.jpg",
-    alt: "Équipement, dotations et soutien logistique",
-  },
+const homeSafetyServicesImages = [
+  { src: "/images/services-ppe-travaux.jpg", alt: "Travaux et chantiers sécurisés" },
+  { src: "/images/services-ppe-equipements.jpg", alt: "Équipements de protection et EPI" },
 ];
 
 function IntroImageSlider({ images = introSliderImages }) {
@@ -315,7 +319,7 @@ function TestimonialsSlider() {
   );
 }
 
-function Layout({ children }) {
+function Layout() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [navOpen, setNavOpen] = useState(false);
   const year = useMemo(() => new Date().getFullYear(), []);
@@ -446,7 +450,7 @@ function Layout({ children }) {
         </section>
         )}
 
-        {children}
+        <Outlet />
       </main>
 
       <footer className="site-footer">
@@ -628,30 +632,30 @@ function ServicesPage() {
         <section ref={parallaxVideoRef} className="section section-parallax-video">
           <div
             className="parallax-video-bg parallax-video-bg-image"
-            style={{ backgroundImage: "url('/images/intro-military.jpg')" }}
+            style={{ backgroundImage: "url('/images/intro-ppe.jpg')" }}
           />
           <div className="parallax-video-overlay" />
           <div className="container parallax-video-content">
-            <h2>Relier les services généraux et les solutions pour les forces armées</h2>
+            <h2>Relier les services généraux et la sécurité au travail</h2>
             <p>
-              Possibility met au service du civil et du militaire la même rigueur opérationnelle,
-              en alliant maîtrise des chantiers, logistique et gestion des risques.
+              Possibility met au service de vos chantiers et sites la même rigueur opérationnelle,
+              en alliant maîtrise des travaux, logistique et gestion des risques.
             </p>
           </div>
         </section>
       </RevealSection>
 
       <RevealSection>
-        <section className="home-intro home-military-hero">
+        <section className="home-intro home-safety-hero">
           <div className="container home-intro-grid">
             <div>
-              <div className="home-intro-badge">Forces armées</div>
+              <div className="home-intro-badge">Sécurité & EPI</div>
               <h2 className="home-intro-title">
-                Solutions intégrées pour les <strong>forces armées</strong>
+                Solutions intégrées en <strong>équipements de protection</strong>
               </h2>
               <p className="home-intro-text">
-                Une offre complète couvrant la préparation des bases, l&apos;équipement des
-                unités et le soutien logistique sur le terrain.
+                Une offre complète couvrant les EPI, la préparation des chantiers,
+                l&apos;équipement des équipes et le soutien logistique sur le terrain.
               </p>
 
               <div className="home-intro-domains">
@@ -669,13 +673,13 @@ function ServicesPage() {
                 </div>
               </div>
 
-              <div className="grid grid-2 home-military-highlights">
+              <div className="grid grid-2 home-safety-highlights">
                 <article className="card">
                   <div className="card-tag">Infrastructures</div>
-                  <h3>Préparation des bases &amp; infrastructures</h3>
+                  <h3>Préparation des chantiers &amp; infrastructures</h3>
                   <ul className="icon-list">
-                    <li>Études de terrain et préparation des sites stratégiques.</li>
-                    <li>Construction et réhabilitation de bases militaires.</li>
+                    <li>Études de terrain et préparation des sites.</li>
+                    <li>Construction et réhabilitation de bâtiments et bases de vie.</li>
                     <li>Réparation d&apos;infrastructures et aménagement des accès.</li>
                   </ul>
                 </article>
@@ -683,9 +687,9 @@ function ServicesPage() {
                   <div className="card-tag">Logistique</div>
                   <h3>Équipement, dotations &amp; soutien</h3>
                   <ul className="icon-list">
-                    <li>Uniformes, protections balistiques et matériels de campement.</li>
-                    <li>Nourriture, eau potable, carburants et lubrifiants.</li>
-                    <li>Transport, soutien médical et logistique de troupes.</li>
+                    <li>EPI, tenues de travail, casques et matériels de chantier.</li>
+                    <li>Fournitures, consommables, carburants et lubrifiants.</li>
+                    <li>Transport, soutien et logistique sur site.</li>
                   </ul>
                 </article>
               </div>
@@ -701,7 +705,7 @@ function ServicesPage() {
             </div>
 
             <div className="home-intro-image home-intro-image-slider">
-              <IntroImageSlider images={militaryServicesImages} />
+              <IntroImageSlider images={homeSafetyServicesImages} />
             </div>
           </div>
         </section>
@@ -1088,6 +1092,204 @@ function OrganigrammePage() {
   );
 }
 
+const MOCK_USERS = [
+  { id: "1", nom: "Jean Kabongo", email: "jean.kabongo@possibility.cd", role: "Administrateur", actif: true },
+  { id: "2", nom: "Marie Tshilombo", email: "marie.tshilombo@possibility.cd", role: "Éditeur", actif: true },
+  { id: "3", nom: "Paul Mutombo", email: "paul.mutombo@possibility.cd", role: "Utilisateur", actif: false },
+  { id: "4", nom: "Grace Mbala", email: "grace.mbala@possibility.cd", role: "Éditeur", actif: true },
+  { id: "5", nom: "David Kalala", email: "david.kalala@possibility.cd", role: "Utilisateur", actif: true },
+];
+
+function GestionUtilisateursPage() {
+  const [users, setUsers] = useState(() => [...MOCK_USERS]);
+  const [selectedIds, setSelectedIds] = useState(() => new Set());
+
+  const toggleSelectAll = () => {
+    if (selectedIds.size === users.length) {
+      setSelectedIds(new Set());
+    } else {
+      setSelectedIds(new Set(users.map((u) => u.id)));
+    }
+  };
+
+  const toggleSelect = (id) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const selectedList = users.filter((u) => selectedIds.has(u.id));
+
+  const handleDeleteUser = (id) => {
+    setUsers((prev) => prev.filter((u) => u.id !== id));
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
+  };
+
+  const handleBulkDelete = () => {
+    if (selectedList.length === 0) return;
+    setUsers((prev) => prev.filter((u) => !selectedIds.has(u.id)));
+    setSelectedIds(new Set());
+  };
+
+  const handleBulkActivate = () => {
+    if (selectedList.length === 0) return;
+    setUsers((prev) =>
+      prev.map((u) => (selectedIds.has(u.id) ? { ...u, actif: true } : u))
+    );
+    setSelectedIds(new Set());
+  };
+
+  const handleBulkDeactivate = () => {
+    if (selectedList.length === 0) return;
+    setUsers((prev) =>
+      prev.map((u) => (selectedIds.has(u.id) ? { ...u, actif: false } : u))
+    );
+    setSelectedIds(new Set());
+  };
+
+  const handleBulkExport = () => {
+    if (selectedList.length === 0) return;
+    const data = JSON.stringify(selectedList, null, 2);
+    const blob = new Blob([data], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `utilisateurs-export-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const allSelected = users.length > 0 && selectedIds.size === users.length;
+  const someSelected = selectedIds.size > 0;
+
+  return (
+    <div className="page-gestion-utilisateurs">
+      <RevealSection>
+        <section className="section">
+          <div className="container">
+            <header className="section-header">
+              <h1>Gestion des utilisateurs</h1>
+              <p>Utilisez les cases à cocher pour sélectionner des utilisateurs, puis les boutons d’actions groupées ci-dessous.</p>
+            </header>
+
+            <div className={`bulk-actions-bar ${someSelected ? "has-selection" : ""}`}>
+              <span className="bulk-actions-count">
+                {someSelected
+                  ? `${selectedIds.size} utilisateur${selectedIds.size > 1 ? "s" : ""} sélectionné${selectedIds.size > 1 ? "s" : ""}`
+                  : "Sélectionnez des lignes pour afficher les actions"}
+              </span>
+              <div className="bulk-actions-buttons">
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={handleBulkActivate}
+                  disabled={!someSelected}
+                  title={someSelected ? "Activer la sélection" : "Sélectionnez au moins un utilisateur"}
+                >
+                  Activer
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={handleBulkDeactivate}
+                  disabled={!someSelected}
+                  title={someSelected ? "Désactiver la sélection" : "Sélectionnez au moins un utilisateur"}
+                >
+                  Désactiver
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={handleBulkExport}
+                  disabled={!someSelected}
+                  title={someSelected ? "Exporter la sélection" : "Sélectionnez au moins un utilisateur"}
+                >
+                  Exporter (JSON)
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm btn-danger"
+                  onClick={handleBulkDelete}
+                  disabled={!someSelected}
+                  title={someSelected ? "Supprimer la sélection" : "Sélectionnez au moins un utilisateur"}
+                >
+                  Supprimer
+                </button>
+              </div>
+            </div>
+
+            <div className="table-wrapper">
+              <table className="users-table">
+                <thead>
+                  <tr>
+                    <th className="col-checkbox">
+                      <input
+                        type="checkbox"
+                        checked={allSelected}
+                        onChange={toggleSelectAll}
+                        aria-label="Tout sélectionner"
+                      />
+                    </th>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Rôle</th>
+                    <th>Statut</th>
+                    <th className="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {users.map((user) => (
+                    <tr key={user.id}>
+                      <td className="col-checkbox">
+                        <input
+                          type="checkbox"
+                          checked={selectedIds.has(user.id)}
+                          onChange={() => toggleSelect(user.id)}
+                          aria-label={`Sélectionner ${user.nom}`}
+                        />
+                      </td>
+                      <td>{user.nom}</td>
+                      <td>{user.email}</td>
+                      <td>{user.role}</td>
+                      <td>
+                        <span className={`badge badge-${user.actif ? "actif" : "inactif"}`}>
+                          {user.actif ? "Actif" : "Inactif"}
+                        </span>
+                      </td>
+                      <td className="col-actions">
+                        <button
+                          type="button"
+                          className="btn-delete-row"
+                          onClick={() => handleDeleteUser(user.id)}
+                          aria-label={`Supprimer ${user.nom}`}
+                          title="Supprimer"
+                        >
+                          Supprimer
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {users.length === 0 && (
+              <p className="no-users">Aucun utilisateur. Les données sont réinitialisables en rechargeant la page.</p>
+            )}
+          </div>
+        </section>
+      </RevealSection>
+    </div>
+  );
+}
+
 function ContactPage() {
   return (
     <div>
@@ -1292,7 +1494,7 @@ function HomePage() {
           <div className="container">
             <div className="home-section-title">
               <h2>Nos services principaux</h2>
-              <p>Découvrez les principaux services civils et militaires proposés par Possibility.</p>
+              <p>Découvrez les principaux services et domaines d'intervention proposés par Possibility.</p>
             </div>
 
             <div className="home-category-grid">
@@ -1421,8 +1623,8 @@ function HomePage() {
 
               <article className="home-category-card">
                 <img
-                  src="/images/category-militaire.jpg"
-                  alt="Équipements et protections militaires"
+                  src="/images/category-ppe.jpg"
+                  alt="Équipements de protection individuelle"
                 />
                 <div className="home-category-body">
                   <div className="home-category-icon" aria-hidden="true">
@@ -1431,29 +1633,25 @@ function HomePage() {
                       xmlns="http://www.w3.org/2000/svg"
                     >
                       <path
-                        d="M12 3 5 6v5c0 4.2 2.8 8 7 9 4.2-1 7-4.8 7-9V6l-7-3Z"
+                        d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="1.7"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       />
-                      <path
-                        d="M9.5 11.5 12 9l2.5 2.5L12 14z"
-                        fill="currentColor"
-                      />
                     </svg>
                   </div>
-                  <h3>Équipements militaires</h3>
+                  <h3>Équipements de protection</h3>
                   <p>
-                    Tenues, protections balistiques et logistique pour les forces armées.
+                    Casques, gants, lunettes, EPI et tenues de travail pour la sécurité sur site.
                   </p>
                   <div className="home-category-tags">
-                    <span className="home-category-tag">Uniformes</span>
-                    <span className="home-category-tag">Protection</span>
+                    <span className="home-category-tag">EPI</span>
+                    <span className="home-category-tag">Sécurité</span>
                   </div>
                   <Link to="/services" className="home-card-cta">
-                    Solutions pour l&apos;armée &rarr;
+                    Découvrir les EPI &rarr;
                   </Link>
                 </div>
               </article>
@@ -1473,8 +1671,8 @@ function HomePage() {
           <div className="container home-featured-grid">
             <div>
               <div className="home-section-title">
-                <h2>Solutions militaires, logistique &amp; sécurité</h2>
-                <p>Équipements spécialisés, transport et chaîne d&apos;approvisionnement pour vos opérations.</p>
+                <h2>Sécurité industrielle, logistique &amp; EPI</h2>
+                <p>Équipements de protection, transport et chaîne d&apos;approvisionnement pour vos chantiers et sites.</p>
               </div>
               <div className="home-featured-list">
                 <div className="home-featured-card">
@@ -1489,11 +1687,11 @@ function HomePage() {
                   </Link>
                 </div>
                 <div className="home-featured-card">
-                  <h3>Protection &amp; tenues</h3>
+                  <h3>Protection &amp; tenues de travail</h3>
                   <ul className="icon-list">
-                    <li>Protection balistique et équipements</li>
-                    <li>Uniformes de terrain &amp; tenues adaptées</li>
-                    <li>Fournitures de campement et soutien</li>
+                    <li>EPI et équipements de sécurité</li>
+                    <li>Tenues de chantier &amp; vêtements adaptés</li>
+                    <li>Casques, gants, lunettes et fournitures</li>
                   </ul>
                   <Link to="/contact" className="btn btn-outline">
                     Discuter de vos besoins
@@ -1502,11 +1700,56 @@ function HomePage() {
               </div>
             </div>
             <aside className="home-featured-banner">
-              <div className="home-featured-soldier" aria-hidden="true">
-                <img
-                  src="/images/soldier-back.png"
-                  alt="Soldat équipé vu de dos"
-                />
+              <div className="home-featured-svg-safety" aria-hidden="true">
+                <svg
+                  className="svg-safety-industrial"
+                  viewBox="0 0 200 200"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="safetyGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#3b82f6" />
+                      <stop offset="100%" stopColor="#1d4ed8" />
+                    </linearGradient>
+                    <linearGradient id="safetyGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#fbbf24" />
+                      <stop offset="100%" stopColor="#f59e0b" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    className="svg-safety-helmet"
+                    d="M100 42c-30 0-54 20-54 48v28c0 9 7 16 16 16h76c9 0 16-7 16-16V90c0-28-24-48-54-48z"
+                    fill="url(#safetyGrad2)"
+                    stroke="#0f172a"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    className="svg-safety-helmet-inner"
+                    d="M58 88h84v32H58z"
+                    fill="rgba(15,23,42,0.12)"
+                  />
+                  <path
+                    className="svg-safety-shield"
+                    d="M100 118L68 134v38Q100 195 132 172v-38z"
+                    fill="url(#safetyGrad1)"
+                    stroke="#0f172a"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    className="svg-safety-shield-check"
+                    d="M88 152l10 10 24-28"
+                    stroke="#fff"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                </svg>
               </div>
             </aside>
           </div>
@@ -1565,16 +1808,27 @@ function HomePage() {
 
 function App() {
   return (
-    <Layout>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/services" element={<ServicesPage />} />
-        <Route path="/histoire" element={<HistoirePage />} />
-        <Route path="/references" element={<ReferencesPage />} />
-        <Route path="/organigramme" element={<OrganigrammePage />} />
-        <Route path="/contact" element={<ContactPage />} />
-      </Routes>
-    </Layout>
+    <Routes>
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<AdminDashboard />} />
+        <Route path="utilisateurs" element={<AdminUsers />} />
+        <Route path="articles" element={<AdminArticles />} />
+        <Route path="categories" element={<AdminCategories />} />
+        <Route path="theme" element={<AdminTheme />} />
+        <Route path="widgets" element={<AdminWidgets />} />
+        <Route path="menus" element={<AdminMenus />} />
+        <Route path="reglages" element={<AdminSettings />} />
+        <Route path="builder" element={<BuilderPage />} />
+      </Route>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="services" element={<ServicesPage />} />
+        <Route path="histoire" element={<HistoirePage />} />
+        <Route path="references" element={<ReferencesPage />} />
+        <Route path="organigramme" element={<OrganigrammePage />} />
+        <Route path="contact" element={<ContactPage />} />
+      </Route>
+    </Routes>
   );
 }
 
